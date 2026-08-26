@@ -1,54 +1,125 @@
-# TonalTap
+<p align="center">
+  <img src="docs/images/hero.svg" alt="TonalTap — live BPM and musical key from Mac system audio" width="100%">
+</p>
 
-[![CI](https://github.com/diptobiswas/TonalTap/actions/workflows/ci.yml/badge.svg)](https://github.com/diptobiswas/TonalTap/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/diptobiswas/TonalTap/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/diptobiswas/TonalTap/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/diptobiswas/TonalTap/releases/tag/v0.2.0"><img alt="Release v0.2.0" src="https://img.shields.io/badge/release-v0.2.0-8b7cf6"></a>
+  <img alt="macOS 14.2 or newer" src="https://img.shields.io/badge/macOS-14.2%2B-111827?logo=apple">
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e"></a>
+</p>
 
-TonalTap listens to the audio already playing on your Mac and shows a rolling BPM, musical key, and Camelot code in the menu bar. Audio stays in memory. The app has no microphone capture, recording files, telemetry, or network traffic.
+<p align="center">
+  <strong>The tiny macOS menu bar app that hears what your Mac is playing and returns BPM, musical key, and Camelot code — entirely on device.</strong>
+</p>
 
-![TonalTap showing a compact live BPM and key result](docs/images/compact-panel.png)
+<p align="center">
+  <a href="#see-it-live">See it live</a> ·
+  <a href="#accuracy-you-can-reproduce">Accuracy</a> ·
+  <a href="#under-the-hood">Architecture</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="PRIVACY.md">Privacy</a>
+</p>
 
-## Release status
+## Built for the moment the track hits
 
-The current GitHub release is **source only**. Public direct-download binaries require Developer ID signing, hardened runtime, Apple notarization, and Gatekeeper verification. The locally packaged app is intended for the person who builds it on that Mac.
+TonalTap starts listening when it launches. Play audio in your favorite Mac app and get a rolling readout without routing cables, uploading a file, or reaching for a phone.
 
-## Requirements
+| Live analysis | Native and compact | Private by architecture |
+|:---:|:---:|:---:|
+| **BPM, key, and Camelot code** from the audio playing now | A compact **Swift menu bar app** that stays out of the way | **No microphone, uploads, telemetry, accounts, or saved recordings** |
+| Updates continuously as the song develops | Starts listening on launch; pause any time | Audio is analyzed locally and kept in memory |
 
-- macOS 14.2 or newer.
-- Apple silicon or Intel Mac supported by Swift 6.
-- System Audio Recording permission when detection starts.
+## See it live
 
-## Build and run
+<p align="center">
+  <img src="docs/images/compact-panel.png" alt="TonalTap's compact panel with live BPM, musical key, and Camelot code" width="640">
+</p>
+
+The panel spends its space on the signal: status, BPM, key, confidence, and a pause control. It fits in a **320 × 197 point** popover and disappears when you return to your work.
+
+## Accuracy you can reproduce
+
+Key detection is protected by a closed-loop test system. One command fetches checksum-pinned public fixtures, generates deterministic musical cases, runs the **same bundled S-KEY Core ML detector used by the app**, and writes a machine-readable report. No manual listening pass is required.
+
+| Release regression set | Cases | Exact result |
+|---|---:|---:|
+| Generated musical cases | 72 | 72 / 72 |
+| Official S-KEY song windows | 2 | 2 / 2 |
+| Short CC0 diagnostic clips | 4 | 2 / 4 |
+| **Full v0.2.0 suite** | **78** | **97.4%** |
+
+The full suite scores **0.983 MIREX**. These numbers describe TonalTap's reproducible release regression suite, not universal accuracy across every song or recording. The two short-clip misses remain visible as diagnostics instead of being hidden from the score. See [the testing strategy](docs/TESTING.md) and [algorithm research](docs/ALGORITHM_RESEARCH.md).
+
+```sh
+./scripts/evaluate-key.sh
+```
+
+## Under the hood
+
+```mermaid
+flowchart LR
+    A[Mac system audio] --> B[Core Audio process tap]
+    B --> C[Rolling in-memory buffer]
+    C --> D[Onset autocorrelation BPM]
+    C --> E[S-KEY Core ML key model]
+    D --> F[Confidence + stability filter]
+    E --> F
+    F --> G[Menu bar readout]
+```
+
+- **BPM:** onset-strength autocorrelation for rolling estimates.
+- **Key:** S-KEY inference over a 15-second analysis window, stabilized before display.
+- **Capture:** macOS Core Audio process taps; the microphone is never opened.
+- **Runtime:** native Swift and Core ML with no app-runtime network dependency.
+
+Read the full system map in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Quick start
+
+Requires **macOS 14.2 or newer** and **Swift 6**. TonalTap is tested on Apple silicon.
+
+```sh
+git clone https://github.com/diptobiswas/TonalTap.git
+cd TonalTap
+./scripts/verify.sh
+./scripts/install.sh
+open /Applications/TonalTap.app
+```
+
+Approve **System Audio Recording** when macOS prompts. The packaged app uses a stable local signing requirement to help preserve permission across rebuilds. macOS still controls when consent is required.
+
+To run directly during development:
 
 ```sh
 swift build
 swift run TonalTap
 ```
 
-For the real permission identity and launch-at-login behavior, package and launch the app bundle.
+Use `./scripts/uninstall.sh` to remove only `/Applications/TonalTap.app` and its launch-at-login registration.
 
-```sh
-./scripts/package-app.sh
-open "${CODEX_HOME:-$HOME/.codex}/artifacts/tonaltap/TonalTap.app"
-```
+> [!NOTE]
+> The current [GitHub release](https://github.com/diptobiswas/TonalTap/releases/tag/v0.2.0) is **source only**. A public direct download still requires Developer ID signing, hardened runtime, Apple notarization, and Gatekeeper verification. Locally packaged builds are intended for the Mac that built them.
 
-## Verify
+## Verify every layer
 
 ```sh
 ./scripts/verify.sh
 ```
 
-The script runs unit checks, the standalone deterministic fixture check, the key accuracy gate, debug and release builds, bundle validation, and strict local-signature verification.
+The verification pipeline runs unit tests, deterministic audio fixtures, the key-accuracy gate, debug and release builds, app-bundle validation, and strict local-signature checks. GitHub Actions checks model integrity, tests, deterministic fixtures, key accuracy, and the release build on macOS.
 
-Key accuracy is a closed-loop gate: `./scripts/evaluate-key.sh` fetches checksum-pinned public fixtures, generates 72 deterministic musical cases, runs the same bundled S-KEY Core ML detector as the app, and writes `artifacts/key-evaluation/report.json`. No manual listening is required for detector changes.
+## Privacy, by default
 
-## Install
+TonalTap analyzes captured audio locally, keeps it in memory, and does not save or upload it. There are no analytics SDKs, user accounts, or external APIs in the app runtime. Read the plain-language [privacy statement](PRIVACY.md) and [security policy](SECURITY.md).
 
-```sh
-./scripts/install.sh
-```
+## Contributing
 
-Use `./scripts/uninstall.sh` to remove only `/Applications/TonalTap.app` and its launch-at-login registration. See [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/ALGORITHM_RESEARCH.md](docs/ALGORITHM_RESEARCH.md).
+Ideas, fixtures, and focused pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then use the commands in [AGENTS.md](AGENTS.md) and [WORKFLOW.md](WORKFLOW.md) to keep changes reproducible for humans and agents.
 
-## Privacy and license
+TonalTap is available under the [MIT License](LICENSE). The bundled S-KEY model retains its upstream MIT notice in `Resources/Models/SKEY-LICENSE.txt`.
 
-TonalTap performs analysis locally and does not save or upload captured audio. See [PRIVACY.md](PRIVACY.md) for the complete statement. The source is available under the [MIT License](LICENSE); the bundled S-KEY model retains its upstream MIT notice in `Resources/Models/SKEY-LICENSE.txt`.
+<p align="center">
+  <strong>Hear it. Name it. Keep moving.</strong>
+</p>
