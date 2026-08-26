@@ -16,10 +16,10 @@ A public GitHub repository contains the reviewed source, documentation, communit
 
 - [x] Check the product name and audit release readiness.
 - [x] Add license, privacy, security, contribution, changelog, and CI files.
-- [ ] Run the full local verification suite and source-readiness audit.
-- [ ] Commit and push the scoped repository contents.
-- [ ] Wait for hosted CI and publish v0.2.0 without an app attachment.
-- [ ] Verify the remote repository and release state.
+- [x] Run the full local verification suite and source-readiness audit.
+- [x] Commit and push the scoped repository contents.
+- [x] Wait for hosted CI and publish v0.2.0 without an app attachment.
+- [x] Verify the remote repository and release state.
 
 ## Verification
 
@@ -35,4 +35,4 @@ None.
 
 ## Completion notes
 
-In progress.
+Published [v0.2.0](https://github.com/diptobiswas/TonalTap/releases/tag/v0.2.0) at `cb644930a15b5ef95c49a2c3d3bbf13dddcd9b5e`. [Hosted CI](https://github.com/diptobiswas/TonalTap/actions/runs/32988769872) passed model integrity, unit tests, deterministic checks, the key accuracy gate, and the release build. The downloaded source ZIP passed archive integrity checks and contains no build output or downloaded fixtures. GitHub reports the repository as public, the license as MIT, the default branch as main, and private vulnerability reporting as enabled.
