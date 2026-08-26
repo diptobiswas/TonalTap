@@ -12,7 +12,12 @@
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#FFFFFF" stroke-opacity="0.025"/></pattern>
   </defs>
   <rect width="1600" height="720" rx="38" fill="url(#background)"/><rect width="1600" height="720" rx="38" fill="url(#grid)"/><rect width="1600" height="720" rx="38" fill="url(#violetGlow)"/><rect width="1600" height="720" rx="38" fill="url(#pinkGlow)"/><rect x="1.5" y="1.5" width="1597" height="717" rx="36.5" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="3"/>
-  <g filter="url(#shadow)"><circle cx="800" cy="132" r="60" fill="#171A30" stroke="url(#brand)" stroke-width="2"/><path d="M819 93V140.5C819 151.27 810.27 160 799.5 160C788.73 160 780 153.29 780 143C780 132.71 788.73 126 799.5 126C804.35 126 808.79 127.36 812.2 129.63V105.2L842 99V126.5C842 137.27 833.27 146 822.5 146C811.73 146 803 139.29 803 129C803 118.71 811.73 112 822.5 112C827.35 112 831.79 113.36 835.2 115.63V92L819 95.2V93Z" fill="url(#brand)"/></g>
+  <g filter="url(#shadow)">
+    <circle cx="800" cy="132" r="60" fill="#171A30" stroke="url(#brand)" stroke-width="2"/>
+    <path d="M791 149V110L826 102V141" stroke="url(#brand)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="780" cy="152" rx="15" ry="11" transform="rotate(-20 780 152)" fill="url(#brand)"/>
+    <ellipse cx="815" cy="144" rx="15" ry="11" transform="rotate(-20 815 144)" fill="url(#brand)"/>
+  </g>
   <text x="800" y="284" text-anchor="middle" fill="url(#brand)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="104" font-weight="800" letter-spacing="13">TONALTAP</text>
   <text x="800" y="350" text-anchor="middle" fill="#F6F7FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="550">Know the track. Stay in the mix.</text>
   <text x="800" y="400" text-anchor="middle" fill="#AEB4CC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23">Live BPM + musical key from Mac system audio</text>
