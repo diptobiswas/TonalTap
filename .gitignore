@@ -1,0 +1,7 @@
+.build/
+dist/
+Resources/TonalTap.iconset/
+.DS_Store
+*.xcuserstate
+.fixtures/
+artifacts/key-evaluation/

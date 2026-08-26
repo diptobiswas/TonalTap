@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify model integrity
+        run: python3 scripts/verify-model.py
+      - name: Run unit tests
+        run: swift test
+      - name: Run deterministic checks
+        run: swift run TonalTapChecks
+      - name: Run key accuracy gate
+        run: ./scripts/evaluate-key.sh
+      - name: Build release
+        run: swift build -c release --product TonalTap

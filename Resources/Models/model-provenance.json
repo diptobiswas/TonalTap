@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "model": "S-KEY",
+  "upstream": "https://github.com/deezer/skey",
+  "upstreamCommit": "918b83d273568d5041569bb8068843d19a335726",
+  "license": "MIT",
+  "conversion": {
+    "format": "Core ML ML Program float16",
+    "coremltools": "9.0",
+    "pytorch": "2.7.1",
+    "sampleRate": 22050,
+    "windowSamples": 330750,
+    "windowSeconds": 15,
+    "input": "audio",
+    "output": "x"
+  },
+  "files": {
+    "SKey15s.mlpackage/Manifest.json": "9a836f3acdce70a9cc264fe963ae47eaed4454988a66adbbc3f4e2f9b70583e1",
+    "SKey15s.mlpackage/Data/com.apple.CoreML/model.mlmodel": "7d0c7bce41ac155043f6ed581242821a33381c26f7ade5470daf79a7ab03c33b",
+    "SKey15s.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "e1ac0689764157f1c50c1da0d822082069866f7439f647af63e919636092d5c5",
+    "SKEY-LICENSE.txt": "2087d50b26616ddb94416f4f18f173ea40bd6614b132316ed515dfe22a4e066d"
+  }
+}

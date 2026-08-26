@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "skey-nocturne-02",
+      "file": "nocturne_n02_in_e-flat_major.mp3",
+      "url": "https://raw.githubusercontent.com/deezer/skey/918b83d273568d5041569bb8068843d19a335726/tests/nocturne_n02_in_e-flat_major.mp3",
+      "sha256": "17773c7cef3dd3eadba0a1487fcf7bfa00d2ff46c2a44fe408a46a0c5ceff953",
+      "expectedPitchClass": 3,
+      "expectedMode": "major",
+      "license": "S-KEY test fixture; upstream repository is MIT licensed",
+      "windows": [
+        { "startSeconds": 0, "durationSeconds": 15 },
+        { "startSeconds": 17, "durationSeconds": 15 }
+      ]
+    },
+    {
+      "id": "fsld-486302",
+      "file": "486302.mp3",
+      "url": "https://freesound.org/data/previews/486/486302_10440610-hq.mp3",
+      "sha256": "94f472147d2362aef7723771ad287cf808bb296a02d5f184a4156e0265187690",
+      "expectedPitchClass": 0,
+      "expectedMode": "minor",
+      "license": "CC0 1.0; FSLD annotators 3 and 4 agree",
+      "windows": [{ "startSeconds": 0, "durationSeconds": 15 }]
+    },
+    {
+      "id": "fsld-491285",
+      "file": "491285.mp3",
+      "url": "https://freesound.org/data/previews/491/491285_4882128-hq.mp3",
+      "sha256": "9c04a34ce904fd574f19abf8177e32aaec5c6e65f7522b18e8199c20c607aac7",
+      "expectedPitchClass": 9,
+      "expectedMode": "minor",
+      "license": "CC0 1.0; FSLD annotators 5 and 10 agree",
+      "windows": [{ "startSeconds": 0, "durationSeconds": 15 }]
+    },
+    {
+      "id": "fsld-382221",
+      "file": "382221.mp3",
+      "url": "https://freesound.org/data/previews/382/382221_7112606-hq.mp3",
+      "sha256": "c83f2adcb46919e619949f928d5439fedf22fc739faedcc9c5345d3a7f467b24",
+      "expectedPitchClass": 4,
+      "expectedMode": "major",
+      "license": "CC0 1.0; FSLD annotators 2 and 6 agree",
+      "windows": [{ "startSeconds": 0, "durationSeconds": 15 }]
+    },
+    {
+      "id": "fsld-149284",
+      "file": "149284.mp3",
+      "url": "https://freesound.org/data/previews/149/149284_2096720-hq.mp3",
+      "sha256": "4076d9d65f81380be2a357fe4e234892f459b7416a29b8b7be8a73ea43b67ae1",
+      "expectedPitchClass": 2,
+      "expectedMode": "major",
+      "license": "CC0 1.0; FSLD annotators 2 and 6 agree",
+      "windows": [{ "startSeconds": 0, "durationSeconds": 15 }]
+    }
+  ]
+}
