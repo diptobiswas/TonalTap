@@ -49,8 +49,21 @@ struct TonalTapAnalysisTests {
             }
         }
         #expect(store.window(maximumDuration: 20).samples.count == 8_000)
+        #expect(store.totalSampleCount == 8_000)
+        let generation = store.generation
         store.reset()
         #expect(store.window(maximumDuration: 20).samples.isEmpty)
+        #expect(store.totalSampleCount == 0)
+        #expect(store.generation == generation + 1)
+    }
+
+    @Test func rollingStoreCountsFreshSamplesBeyondRetainedWindow() {
+        let store = RollingAudioStore(maximumDuration: 2)
+        for _ in 0..<5 {
+            store.append(AudioFrame(samples: Array(repeating: 1, count: 10), sampleRate: 10))
+        }
+        #expect(store.window(maximumDuration: 2).samples.count <= 30)
+        #expect(store.totalSampleCount == 50)
     }
 
     @Test func compiledModelCacheIdentityChangesWithModelBytes() throws {

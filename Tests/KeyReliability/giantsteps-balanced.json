@@ -1,0 +1,1777 @@
+{
+  "schemaVersion": 1,
+  "dataset": "GiantSteps Key Dataset",
+  "datasetURL": "https://github.com/GiantSteps/giantsteps-key-dataset",
+  "selection": "up to four tracks per key, ranked by SHA-256 of tonaltap-v1:<track-id>",
+  "fixtureCount": 93,
+  "fixtures": [
+    {
+      "id": "giantsteps-4173942",
+      "file": "4173942.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4173942.LOFI.mp3",
+      "md5": "933a10c0879ba356a364621c3e475d50",
+      "expectedPitchClass": 0,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3995054",
+      "file": "3995054.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3995054.LOFI.mp3",
+      "md5": "cce5b48859fb74ff37590a394d923076",
+      "expectedPitchClass": 0,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1161234",
+      "file": "1161234.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1161234.LOFI.mp3",
+      "md5": "abb39631b29281f610b2f74c692e0d2f",
+      "expectedPitchClass": 0,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-997308",
+      "file": "997308.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/997308.LOFI.mp3",
+      "md5": "7d1d205f190b9cd0ab268504e0b32c07",
+      "expectedPitchClass": 0,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-2435861",
+      "file": "2435861.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2435861.LOFI.mp3",
+      "md5": "fae6dbb1e0a9a4218f2bfc3dcfa1228b",
+      "expectedPitchClass": 0,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4325645",
+      "file": "4325645.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4325645.LOFI.mp3",
+      "md5": "9a58254a7cc3be9acfe3e740c922f618",
+      "expectedPitchClass": 0,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3317232",
+      "file": "3317232.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3317232.LOFI.mp3",
+      "md5": "87b498a9f072d61d73d9014787e93875",
+      "expectedPitchClass": 0,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3589347",
+      "file": "3589347.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3589347.LOFI.mp3",
+      "md5": "540a3a358b951216b4e4594df265cd38",
+      "expectedPitchClass": 0,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3833050",
+      "file": "3833050.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3833050.LOFI.mp3",
+      "md5": "6a2ba25c1b8abfc3159f7a9d3ebc535c",
+      "expectedPitchClass": 1,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3794008",
+      "file": "3794008.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3794008.LOFI.mp3",
+      "md5": "320abdf48bb93eb97b311fddb559f54f",
+      "expectedPitchClass": 1,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3424038",
+      "file": "3424038.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3424038.LOFI.mp3",
+      "md5": "3f9ad8b213abf109be479e5be6ba102e",
+      "expectedPitchClass": 1,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1549964",
+      "file": "1549964.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1549964.LOFI.mp3",
+      "md5": "c4bc59dd714285d70c423bb29205e9b5",
+      "expectedPitchClass": 1,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-2006103",
+      "file": "2006103.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2006103.LOFI.mp3",
+      "md5": "2d927be10dc33fe79ae0d26236a45dd7",
+      "expectedPitchClass": 1,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-398124",
+      "file": "398124.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/398124.LOFI.mp3",
+      "md5": "1d7c7e7dcb90e35e729f5bbdcca06f4a",
+      "expectedPitchClass": 2,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4275052",
+      "file": "4275052.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4275052.LOFI.mp3",
+      "md5": "e0d1f3aef2f68d82843e816de2809fa2",
+      "expectedPitchClass": 2,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-891993",
+      "file": "891993.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/891993.LOFI.mp3",
+      "md5": "44f6b2482d6d223c8734af0f77caecaf",
+      "expectedPitchClass": 2,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-2996293",
+      "file": "2996293.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2996293.LOFI.mp3",
+      "md5": "748eda0041a320a8a98fa0049e2a23a1",
+      "expectedPitchClass": 2,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1198688",
+      "file": "1198688.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1198688.LOFI.mp3",
+      "md5": "fc58edd1d4ec607bc2d7efed7d0258d2",
+      "expectedPitchClass": 2,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3274260",
+      "file": "3274260.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3274260.LOFI.mp3",
+      "md5": "79cc0f4acb649bce12369420ece7a692",
+      "expectedPitchClass": 2,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3151513",
+      "file": "3151513.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3151513.LOFI.mp3",
+      "md5": "da7757f124b2f8881eb98086d4d338b1",
+      "expectedPitchClass": 2,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-190477",
+      "file": "190477.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/190477.LOFI.mp3",
+      "md5": "1debeff5e8c28249d958a13aa61706dc",
+      "expectedPitchClass": 2,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1356281",
+      "file": "1356281.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1356281.LOFI.mp3",
+      "md5": "a45230d62f5bb2ff137533910f3086ae",
+      "expectedPitchClass": 3,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3518768",
+      "file": "3518768.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3518768.LOFI.mp3",
+      "md5": "5cfd239de760ffa7216a7ef774b153b4",
+      "expectedPitchClass": 3,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-877345",
+      "file": "877345.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/877345.LOFI.mp3",
+      "md5": "c49afd478507b6ac1db54728114e42b6",
+      "expectedPitchClass": 3,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3361909",
+      "file": "3361909.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3361909.LOFI.mp3",
+      "md5": "6cd09440c2e2923e9f1f7c96ea9f5ad6",
+      "expectedPitchClass": 3,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-191347",
+      "file": "191347.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/191347.LOFI.mp3",
+      "md5": "ca9524ffeb1690618dd04e51b19019d7",
+      "expectedPitchClass": 3,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1494159",
+      "file": "1494159.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1494159.LOFI.mp3",
+      "md5": "d86f1b9b46f3ef0cc6bf2ea067c830d5",
+      "expectedPitchClass": 3,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1986370",
+      "file": "1986370.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1986370.LOFI.mp3",
+      "md5": "160b95f2e73d415b1b018c9a44568107",
+      "expectedPitchClass": 3,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3478184",
+      "file": "3478184.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3478184.LOFI.mp3",
+      "md5": "65c89a4ae02f29612aa378d755e821c8",
+      "expectedPitchClass": 3,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-992081",
+      "file": "992081.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/992081.LOFI.mp3",
+      "md5": "82efa3d2d722b3af37cc278b816ff9c8",
+      "expectedPitchClass": 4,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3313145",
+      "file": "3313145.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3313145.LOFI.mp3",
+      "md5": "9bd21746148094ad09289508578540ff",
+      "expectedPitchClass": 4,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4450726",
+      "file": "4450726.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4450726.LOFI.mp3",
+      "md5": "55dcf58fbc13e1516e77e5e3ecba5d53",
+      "expectedPitchClass": 4,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1669939",
+      "file": "1669939.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1669939.LOFI.mp3",
+      "md5": "262cf5068fac8264fdec735d2f328c20",
+      "expectedPitchClass": 4,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-2725289",
+      "file": "2725289.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2725289.LOFI.mp3",
+      "md5": "2c41f616557f4f25a067a54ad5ed9e63",
+      "expectedPitchClass": 4,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-890568",
+      "file": "890568.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/890568.LOFI.mp3",
+      "md5": "d39c3b9971e9ee9f35b33448a723662d",
+      "expectedPitchClass": 4,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-208158",
+      "file": "208158.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/208158.LOFI.mp3",
+      "md5": "376f904b490fa2eaab886a3c2f39734c",
+      "expectedPitchClass": 4,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4327665",
+      "file": "4327665.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4327665.LOFI.mp3",
+      "md5": "14a93dc4a0f55280e5c83d0d565ce866",
+      "expectedPitchClass": 4,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3753635",
+      "file": "3753635.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3753635.LOFI.mp3",
+      "md5": "987f69ca255b66936e19e8dcc1621608",
+      "expectedPitchClass": 5,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1681085",
+      "file": "1681085.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1681085.LOFI.mp3",
+      "md5": "daa3637e2579e7da89fee545487d3590",
+      "expectedPitchClass": 5,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3701975",
+      "file": "3701975.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3701975.LOFI.mp3",
+      "md5": "35744e9f44b202d6447a3d15ad004343",
+      "expectedPitchClass": 5,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3233653",
+      "file": "3233653.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3233653.LOFI.mp3",
+      "md5": "551fbb995ff0fe70a6e89dc1e2f0f7cd",
+      "expectedPitchClass": 5,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3349486",
+      "file": "3349486.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3349486.LOFI.mp3",
+      "md5": "3fe2b7f3b461d7c4cece33f4e670536b",
+      "expectedPitchClass": 5,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-4167325",
+      "file": "4167325.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4167325.LOFI.mp3",
+      "md5": "978ec6d0339993c9e3faaf755afa0654",
+      "expectedPitchClass": 5,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3695262",
+      "file": "3695262.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3695262.LOFI.mp3",
+      "md5": "c1a962618fcb8676e66b6db30973f0bd",
+      "expectedPitchClass": 5,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-4996031",
+      "file": "4996031.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4996031.LOFI.mp3",
+      "md5": "07f1b82cf12bb82437aa6ee0450fcd49",
+      "expectedPitchClass": 5,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3354212",
+      "file": "3354212.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3354212.LOFI.mp3",
+      "md5": "93f6ce821826798fcbd38fabd99be7ef",
+      "expectedPitchClass": 6,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4873286",
+      "file": "4873286.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4873286.LOFI.mp3",
+      "md5": "8de4730af07298f09f108487cf87b6e5",
+      "expectedPitchClass": 6,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3402886",
+      "file": "3402886.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3402886.LOFI.mp3",
+      "md5": "15eae36f735d9c92057ad93adb3d0d98",
+      "expectedPitchClass": 6,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-677299",
+      "file": "677299.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/677299.LOFI.mp3",
+      "md5": "c98f22e31f27f945981540357d474951",
+      "expectedPitchClass": 6,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4200490",
+      "file": "4200490.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4200490.LOFI.mp3",
+      "md5": "560e993d916e62e01b015cea5b0d0e63",
+      "expectedPitchClass": 6,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1149778",
+      "file": "1149778.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1149778.LOFI.mp3",
+      "md5": "0025e06fdf1a7dce5fa33052d3272c9c",
+      "expectedPitchClass": 6,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4325646",
+      "file": "4325646.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4325646.LOFI.mp3",
+      "md5": "e1e07923308e3669bdd7a4a789870fa4",
+      "expectedPitchClass": 6,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1678455",
+      "file": "1678455.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1678455.LOFI.mp3",
+      "md5": "458ad702b907b0dcf1019e0257250087",
+      "expectedPitchClass": 6,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-209206",
+      "file": "209206.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/209206.LOFI.mp3",
+      "md5": "772b5bfe3cffc31988e59764e3a1eb71",
+      "expectedPitchClass": 7,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3568459",
+      "file": "3568459.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3568459.LOFI.mp3",
+      "md5": "507e4c2a8d5a5f120c0a7edd57474e10",
+      "expectedPitchClass": 7,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-2024026",
+      "file": "2024026.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2024026.LOFI.mp3",
+      "md5": "daa1c09a9cd4a9824110610c7e727946",
+      "expectedPitchClass": 7,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4284574",
+      "file": "4284574.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4284574.LOFI.mp3",
+      "md5": "d0740408fb105cf8ee5269ec8d5c8038",
+      "expectedPitchClass": 7,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4755348",
+      "file": "4755348.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4755348.LOFI.mp3",
+      "md5": "cf9f27c806aebc52c3f9554d251649c5",
+      "expectedPitchClass": 7,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4086909",
+      "file": "4086909.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4086909.LOFI.mp3",
+      "md5": "182ab0d2142dc0f23d26363091ca021d",
+      "expectedPitchClass": 7,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1052744",
+      "file": "1052744.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1052744.LOFI.mp3",
+      "md5": "bc9e30f4fe049c07a8baf0ca74eca818",
+      "expectedPitchClass": 7,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-4983728",
+      "file": "4983728.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4983728.LOFI.mp3",
+      "md5": "90d812235ad215d4a2842d79c2aa9333",
+      "expectedPitchClass": 7,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1474122",
+      "file": "1474122.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1474122.LOFI.mp3",
+      "md5": "7b2e49b5215deccb1f43859b647f635b",
+      "expectedPitchClass": 8,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-4927724",
+      "file": "4927724.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4927724.LOFI.mp3",
+      "md5": "3cfd8b5672dd6c549094314fb1cc1d80",
+      "expectedPitchClass": 8,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-5171396",
+      "file": "5171396.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/5171396.LOFI.mp3",
+      "md5": "046d07eb5e5853986f73aaffd15eed0e",
+      "expectedPitchClass": 8,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1041574",
+      "file": "1041574.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1041574.LOFI.mp3",
+      "md5": "d8c928698d0c406ce3323776c5710e14",
+      "expectedPitchClass": 8,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4440292",
+      "file": "4440292.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4440292.LOFI.mp3",
+      "md5": "098ced7faa782e269c6306e4fae76388",
+      "expectedPitchClass": 8,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1970992",
+      "file": "1970992.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1970992.LOFI.mp3",
+      "md5": "0b5a9259429f0c38e0585c1455cdc252",
+      "expectedPitchClass": 8,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1389887",
+      "file": "1389887.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1389887.LOFI.mp3",
+      "md5": "2375e0f15e19955427b3f779fd9c08a2",
+      "expectedPitchClass": 8,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-2447748",
+      "file": "2447748.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2447748.LOFI.mp3",
+      "md5": "331d2edc85ef153cc44d72cf2bc90002",
+      "expectedPitchClass": 8,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3364661",
+      "file": "3364661.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3364661.LOFI.mp3",
+      "md5": "5017e8801bf098bb8794e8d4b79fa4c9",
+      "expectedPitchClass": 9,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-2666332",
+      "file": "2666332.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2666332.LOFI.mp3",
+      "md5": "5122eb632d48ba1ac0fc1ad31033f5e8",
+      "expectedPitchClass": 9,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-4666417",
+      "file": "4666417.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4666417.LOFI.mp3",
+      "md5": "d624a30a073077fa7bb22a69334672c8",
+      "expectedPitchClass": 9,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1809174",
+      "file": "1809174.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1809174.LOFI.mp3",
+      "md5": "0d556a4cb92dc937abf60fbabc90abce",
+      "expectedPitchClass": 9,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3137686",
+      "file": "3137686.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3137686.LOFI.mp3",
+      "md5": "dd3fe2d0096008bedc58d21f0385d953",
+      "expectedPitchClass": 9,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3284384",
+      "file": "3284384.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3284384.LOFI.mp3",
+      "md5": "ab961365e663d7c01c6617a47ab6ca0b",
+      "expectedPitchClass": 9,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3389317",
+      "file": "3389317.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3389317.LOFI.mp3",
+      "md5": "2df9271e1165affbcd880cffe105aa43",
+      "expectedPitchClass": 9,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1695408",
+      "file": "1695408.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1695408.LOFI.mp3",
+      "md5": "1c9a93482651d66243b75527cb71fd0d",
+      "expectedPitchClass": 9,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-1234749",
+      "file": "1234749.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1234749.LOFI.mp3",
+      "md5": "9e895ecc5d633666b5b690cd95765f63",
+      "expectedPitchClass": 10,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1234751",
+      "file": "1234751.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1234751.LOFI.mp3",
+      "md5": "58559fb5d4ceeb7220b051937535407f",
+      "expectedPitchClass": 10,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-272788",
+      "file": "272788.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/272788.LOFI.mp3",
+      "md5": "1e6577f0c0816f44961245be291adb55",
+      "expectedPitchClass": 10,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1209745",
+      "file": "1209745.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1209745.LOFI.mp3",
+      "md5": "a9a93c73385454bc5b9bd5737d2ed482",
+      "expectedPitchClass": 10,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3246151",
+      "file": "3246151.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3246151.LOFI.mp3",
+      "md5": "515bb04b59be9e9718458597bba05ce1",
+      "expectedPitchClass": 10,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-4857650",
+      "file": "4857650.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/4857650.LOFI.mp3",
+      "md5": "9ac7b29b48f38e7bf597b01d2dc6ee78",
+      "expectedPitchClass": 10,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1626779",
+      "file": "1626779.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1626779.LOFI.mp3",
+      "md5": "6fe3c95f42e4d8e67de096448db51b9b",
+      "expectedPitchClass": 10,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-3535112",
+      "file": "3535112.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3535112.LOFI.mp3",
+      "md5": "7d7fa23e27752608bb1d74d6c4537754",
+      "expectedPitchClass": 10,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-774871",
+      "file": "774871.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/774871.LOFI.mp3",
+      "md5": "85d2eaf152eb4921d5a9d4808a8ddcb6",
+      "expectedPitchClass": 11,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3628628",
+      "file": "3628628.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3628628.LOFI.mp3",
+      "md5": "545688d63ec9d9f5d9392bbf1696b208",
+      "expectedPitchClass": 11,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-1017921",
+      "file": "1017921.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/1017921.LOFI.mp3",
+      "md5": "aaa90ae5b35bd8cf2c6c7971019e9d0e",
+      "expectedPitchClass": 11,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-5073839",
+      "file": "5073839.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/5073839.LOFI.mp3",
+      "md5": "33699b1e3490da8ba6018c3463dd12be",
+      "expectedPitchClass": 11,
+      "expectedMode": "major",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-774874",
+      "file": "774874.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/774874.LOFI.mp3",
+      "md5": "daacd422753a423adac2f8a8a4501f79",
+      "expectedPitchClass": 11,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-3533740",
+      "file": "3533740.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/3533740.LOFI.mp3",
+      "md5": "d00695e44dc067a46bd60059c6a144d0",
+      "expectedPitchClass": 11,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    },
+    {
+      "id": "giantsteps-2673157",
+      "file": "2673157.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/2673157.LOFI.mp3",
+      "md5": "7a2aece227b3c4be77e452ff4628b7f3",
+      "expectedPitchClass": 11,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "holdout"
+    },
+    {
+      "id": "giantsteps-896478",
+      "file": "896478.LOFI.mp3",
+      "url": "https://www.cp.jku.at/datasets/giantsteps/backup/896478.LOFI.mp3",
+      "md5": "ae0ab56d838d783529bdf1f38e4c34d1",
+      "expectedPitchClass": 11,
+      "expectedMode": "minor",
+      "windows": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "split": "development"
+    }
+  ],
+  "evaluationSplit": "Per key class, the first two SHA-256(track id)-ranked selected tracks are development; remaining tracks and singleton classes are holdout."
+}

@@ -40,6 +40,75 @@ struct TonalTapCoreTests {
         #expect(CamelotNotation.value(for: .eFlat, mode: .major) == "5B")
     }
 
+    @Test func keyEvidenceSortsCandidatesAndReportsMargin() throws {
+        let cMajor = MusicalKey(pitchClass: .c, mode: .major)
+        let aMinor = MusicalKey(pitchClass: .a, mode: .minor)
+        let evidence = KeyEvidence(candidates: [
+            KeyProbability(key: aMinor, probability: 0.31),
+            KeyProbability(key: cMajor, probability: 0.56),
+        ])
+        #expect(evidence.best?.key == cMajor)
+        #expect(abs(evidence.margin - 0.25) < 0.000_1)
+    }
+
+    @Test func keyTrackerRequiresIndependentAgreementBeforeStable() throws {
+        var tracker = KeyEvidenceAccumulator()
+        let firstResult = tracker.ingest(evidence(.a, .minor, 0.90, alternative: (.e, .minor, 0.04)))
+        let first = try #require(firstResult)
+        #expect(first.phase == .developing)
+        #expect(first.primary.key == MusicalKey(pitchClass: .a, mode: .minor))
+        let secondResult = tracker.ingest(evidence(.a, .minor, 0.88, alternative: (.e, .minor, 0.05)))
+        let second = try #require(secondResult)
+        #expect(second.phase == .stable)
+        #expect(second.observationCount == 2)
+    }
+
+    @Test func keyTrackerSurfacesAmbiguityAndConfirmedChange() throws {
+        var tracker = KeyEvidenceAccumulator()
+        let closeResult = tracker.ingest(evidence(.a, .minor, 0.40, alternative: (.e, .minor, 0.36)))
+        let close = try #require(closeResult)
+        #expect(close.phase == .ambiguous)
+
+        tracker.reset()
+        _ = tracker.ingest(evidence(.a, .minor, 0.90, alternative: (.e, .minor, 0.04)))
+        _ = tracker.ingest(evidence(.a, .minor, 0.88, alternative: (.e, .minor, 0.05)))
+        let changingResult = tracker.ingest(evidence(.e, .minor, 0.90, alternative: (.a, .minor, 0.04)))
+        let changing = try #require(changingResult)
+        #expect(changing.phase == .changing)
+        #expect(changing.primary.key == MusicalKey(pitchClass: .a, mode: .minor))
+        #expect(changing.alternative?.key == MusicalKey(pitchClass: .e, mode: .minor))
+        let changedResult = tracker.ingest(evidence(.e, .minor, 0.88, alternative: (.a, .minor, 0.05)))
+        let changed = try #require(changedResult)
+        #expect(changed.phase == .stable)
+        #expect(changed.primary.key == MusicalKey(pitchClass: .e, mode: .minor))
+        #expect(changed.observationCount == 2)
+    }
+
+    @Test func keyTrackerKeepsModerateAgreementAmbiguous() throws {
+        var tracker = KeyEvidenceAccumulator()
+        _ = tracker.ingest(evidence(.a, .minor, 0.62, alternative: (.e, .minor, 0.20)))
+        let result = tracker.ingest(evidence(.a, .minor, 0.58, alternative: (.e, .minor, 0.21)))
+        let tracked = try #require(result)
+        #expect(tracked.phase == .ambiguous)
+        #expect(tracked.alternative?.key == MusicalKey(pitchClass: .e, mode: .minor))
+    }
+
+    @Test func keyObservationScheduleUsesFreshWindowsAndDetectsReset() {
+        var schedule = KeyObservationSchedule(windowDuration: 15)
+        let beforeFirst = schedule.isDue(totalSampleCount: 149, sampleRate: 10)
+        let first = schedule.isDue(totalSampleCount: 150, sampleRate: 10)
+        let beforeSecond = schedule.isDue(totalSampleCount: 299, sampleRate: 10)
+        let second = schedule.isDue(totalSampleCount: 300, sampleRate: 10)
+        let afterReset = schedule.isDue(totalSampleCount: 10, sampleRate: 10)
+        let firstAfterReset = schedule.isDue(totalSampleCount: 150, sampleRate: 10)
+        #expect(!beforeFirst)
+        #expect(first)
+        #expect(!beforeSecond)
+        #expect(second)
+        #expect(!afterReset)
+        #expect(firstAfterReset)
+    }
+
     @Test func stabilizerWithholdsUntilThreeAgreeingResults() {
         var stabilizer = ResultStabilizer()
         let tempo = TempoEstimate(bpm: 128, confidence: 0.8)
@@ -76,6 +145,24 @@ struct TonalTapCoreTests {
             }
         }
         return AudioWindow(samples: samples, sampleRate: sampleRate)
+    }
+
+    private func evidence(
+        _ pitchClass: PitchClass,
+        _ mode: MusicalMode,
+        _ probability: Double,
+        alternative: (PitchClass, MusicalMode, Double)
+    ) -> KeyEvidence {
+        KeyEvidence(candidates: [
+            KeyProbability(
+                key: MusicalKey(pitchClass: pitchClass, mode: mode),
+                probability: probability
+            ),
+            KeyProbability(
+                key: MusicalKey(pitchClass: alternative.0, mode: alternative.1),
+                probability: alternative.2
+            ),
+        ])
     }
 
 }

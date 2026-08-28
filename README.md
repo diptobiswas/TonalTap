@@ -37,23 +37,25 @@ TonalTap starts listening when it launches. Play audio in your favorite Mac app 
   <img src="docs/images/compact-panel.png" alt="TonalTap's compact panel with live BPM, musical key, and Camelot code" width="640">
 </p>
 
-The panel spends its space on the signal: status, BPM, key, confidence, and a pause control. It fits in a **320 × 197 point** popover and disappears when you return to your work.
+The panel spends its space on the signal: status, BPM, key, evidence state, and a pause control. It stays in a compact 320-point-wide popover and disappears when you return to your work.
 
 ## Accuracy you can reproduce
 
-Key detection is protected by a closed-loop test system. One command fetches checksum-pinned public fixtures, generates deterministic musical cases, runs the **same bundled S-KEY Core ML detector used by the app**, and writes a machine-readable report. No manual listening pass is required.
+Key detection is protected by a closed-loop test system. The commands below fetch checksum-pinned public fixtures, run the **same bundled S-KEY Core ML detector used by the app** over a fixed, key-balanced real-song corpus, and write a machine-readable report. No manual listening pass is required.
 
-| Release regression set | Cases | Exact result |
-|---|---:|---:|
-| Generated musical cases | 72 | 72 / 72 |
-| Official S-KEY song windows | 2 | 2 / 2 |
-| Short CC0 diagnostic clips | 4 | 2 / 4 |
-| **Full v0.2.0 suite** | **78** | **97.4%** |
+| GiantSteps benchmark | Cases | Exact | Top two | MIREX |
+|---|---:|---:|---:|---:|
+| Independent 15-second windows | 741 | 48.0% | 58.8% | 0.571 |
+| Arithmetic track posterior | 93 tracks | **54.8%** | **68.8%** | **0.626** |
+| Runtime evidence tracker | 93 tracks | 53.8% | **68.8%** | 0.618 |
 
-The full suite scores **0.983 MIREX**. These numbers describe TonalTap's reproducible release regression suite, not universal accuracy across every song or recording. The two short-clip misses remain visible as diagnostics instead of being hidden from the score. See [the testing strategy](docs/TESTING.md) and [algorithm research](docs/ALGORITHM_RESEARCH.md).
+The previous 97.4% score came from a generated-heavy regression set and is retained only as a conversion smoke test. It is not a product-accuracy claim. The primary ruler is now 93 checksum-verified GiantSteps tracks with 741 complete windows. See [the testing strategy](docs/TESTING.md) and [algorithm research](docs/ALGORITHM_RESEARCH.md).
+
+TonalTap now reserves a single **Stable** key for strong accumulated evidence and shows the two leading keys otherwise. The 0.825 evidence threshold was selected on a 46-track development split: wrong definitive outputs fell from 45.7% of tracks to 4.3%, more than a 10× reduction. On the untouched 47-track holdout, Stable covered 10.6% of tracks with 100% exact accuracy. Across the whole corpus, Stable coverage is 12.9% at 83.3% accuracy. This improves trust by abstaining; it does not make S-KEY universally accurate.
 
 ```sh
-./scripts/evaluate-key.sh
+./scripts/fetch-key-reliability-fixtures.py
+./scripts/evaluate-key-reliability.sh
 ```
 
 ## Under the hood
@@ -64,13 +66,14 @@ flowchart LR
     B --> C[Rolling in-memory buffer]
     C --> D[Onset autocorrelation BPM]
     C --> E[S-KEY Core ML key model]
-    D --> F[Confidence + stability filter]
-    E --> F
-    F --> G[Menu bar readout]
+    D --> F[Tempo stabilizer]
+    E --> G[24-key evidence tracker]
+    F --> H[Menu bar readout]
+    G --> H
 ```
 
 - **BPM:** onset-strength autocorrelation for rolling estimates.
-- **Key:** S-KEY inference over a 15-second analysis window, stabilized before display.
+- **Key:** S-KEY inference over fresh, non-overlapping 15-second windows. The app keeps all 24 scores, requires independent agreement, and exposes ambiguity or change instead of converting raw model scores into confidence labels.
 - **Capture:** macOS Core Audio process taps; the microphone is never opened.
 - **Runtime:** native Swift and Core ML with no app-runtime network dependency.
 

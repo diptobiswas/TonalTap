@@ -13,6 +13,8 @@ final class AppModel: ObservableObject {
     private let audioStore = RollingAudioStore()
     private var analysisEngine: AudioAnalysisEngine?
     private var stabilizer = ResultStabilizer()
+    private var keyAccumulator = KeyEvidenceAccumulator()
+    private var trackedKey: TrackedKey?
     private var analysisTask: Task<Void, Never>?
     private var sessionID = UUID()
 
@@ -32,9 +34,9 @@ final class AppModel: ObservableObject {
 
     var menuTitle: String? {
         guard case let .listening(snapshot) = state,
-              snapshot.stability >= 0.45,
               let tempo = snapshot.tempo,
-              let key = snapshot.key else { return nil }
+              let key = snapshot.trackedKey,
+              key.phase == .stable else { return nil }
         return "\(Int(tempo.bpm.rounded())) · \(key.camelot)"
     }
 
@@ -44,6 +46,8 @@ final class AppModel: ObservableObject {
         sessionID = UUID()
         let activeSession = sessionID
         stabilizer.reset()
+        keyAccumulator.reset()
+        trackedKey = nil
         audioStore.reset()
 
         do {
@@ -91,6 +95,8 @@ final class AppModel: ObservableObject {
         audioStore.reset()
         analysisEngine = nil
         stabilizer.reset()
+        keyAccumulator.reset()
+        trackedKey = nil
         state = .idle
     }
 
@@ -105,13 +111,27 @@ final class AppModel: ObservableObject {
         switch tick {
         case let .warmingUp(progress):
             stabilizer.reset()
+            keyAccumulator.reset()
+            trackedKey = nil
             state = .warmingUp(progress: progress)
         case .silence:
             stabilizer.reset()
+            keyAccumulator.reset()
+            trackedKey = nil
+            audioStore.reset()
             state = .silence
-        case let .result(tempo, key, signalLevel):
-            let snapshot = stabilizer.stabilize(tempo: tempo, key: key, signalLevel: signalLevel)
-            state = .listening(snapshot)
+        case let .result(tempo, evidence, signalLevel):
+            if let evidence {
+                trackedKey = keyAccumulator.ingest(evidence)
+            }
+            let tempoSnapshot = stabilizer.stabilize(tempo: tempo, key: nil, signalLevel: signalLevel)
+            state = .listening(AnalysisSnapshot(
+                tempo: tempoSnapshot.tempo,
+                key: nil,
+                trackedKey: trackedKey,
+                signalLevel: signalLevel,
+                stability: trackedKey?.phase == .stable ? 1 : 0
+            ))
         }
     }
 
@@ -123,6 +143,8 @@ final class AppModel: ObservableObject {
         audioStore.reset()
         analysisEngine = nil
         stabilizer.reset()
+        keyAccumulator.reset()
+        trackedKey = nil
         state = .failed(message: error.localizedDescription)
     }
 }

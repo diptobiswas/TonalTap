@@ -58,6 +58,16 @@ public actor SKeyDetector {
     }
 
     public func detect(_ window: AudioWindow) throws -> KeyEstimate? {
+        guard let evidence = try evidence(window), let best = evidence.best else { return nil }
+        return KeyEstimate(
+            pitchClass: best.key.pitchClass,
+            mode: best.key.mode,
+            camelot: CamelotNotation.value(for: best.key.pitchClass, mode: best.key.mode),
+            confidence: best.probability
+        )
+    }
+
+    public func evidence(_ window: AudioWindow) throws -> KeyEvidence? {
         guard let prepared = try SKeyAudioPreprocessor.prepare(window) else { return nil }
         let model = try loadedModel()
         let input = try MLMultiArray(
@@ -73,24 +83,19 @@ public actor SKeyDetector {
               scores.count == SKeyOutputMapping.count else {
             throw SKeyDetectorError.invalidModelOutput
         }
-        var bestIndex = 0
-        var bestScore = -Double.infinity
+        var candidates: [KeyProbability] = []
+        candidates.reserveCapacity(scores.count)
         for index in 0..<scores.count {
             let score = Double(truncating: scores[index])
-            if score > bestScore {
-                bestIndex = index
-                bestScore = score
+            guard score.isFinite, let key = SKeyOutputMapping.key(at: index) else {
+                throw SKeyDetectorError.invalidModelOutput
             }
+            candidates.append(KeyProbability(
+                key: MusicalKey(pitchClass: key.pitchClass, mode: key.mode),
+                probability: min(1, max(0, score))
+            ))
         }
-        guard bestScore.isFinite, let key = SKeyOutputMapping.key(at: bestIndex) else {
-            throw SKeyDetectorError.invalidModelOutput
-        }
-        return KeyEstimate(
-            pitchClass: key.pitchClass,
-            mode: key.mode,
-            camelot: CamelotNotation.value(for: key.pitchClass, mode: key.mode),
-            confidence: min(1, max(0, bestScore))
-        )
+        return KeyEvidence(candidates: candidates)
     }
 
     private func loadedModel() throws -> MLModel {

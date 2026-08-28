@@ -5,3 +5,5 @@ Resources/TonalTap.iconset/
 *.xcuserstate
 .fixtures/
 artifacts/key-evaluation/
+.audit/
+artifacts/key-reliability/

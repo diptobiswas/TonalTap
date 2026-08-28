@@ -73,7 +73,7 @@ struct TonalTapPanel: View {
         case let .listening(snapshot):
             HStack(spacing: 12) {
                 metricCard(title: "BPM", value: snapshot.tempo.map { String(Int($0.bpm.rounded())) } ?? "—", detail: confidenceText(snapshot.tempo?.confidence))
-                metricCard(title: "KEY", value: snapshot.key?.camelot ?? "—", detail: snapshot.key.map { "\($0.standardName) · \(confidenceText($0.confidence))" } ?? "Finding key")
+                keyCard(snapshot.trackedKey)
             }
         case let .warmingUp(progress):
             VStack(spacing: 10) {
@@ -132,6 +132,28 @@ struct TonalTapPanel: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quaternary.opacity(0.7), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private func keyCard(_ key: TrackedKey?) -> some View {
+        let value = keyDisplayValue(key)
+        let detail = key.map { "\($0.primary.key.standardName) · \(phaseText($0.phase))" } ?? "Finding key"
+        return metricCard(title: "KEY", value: value, detail: detail)
+    }
+
+    private func keyDisplayValue(_ key: TrackedKey?) -> String {
+        guard let key else { return "—" }
+        guard key.phase == .ambiguous || key.phase == .changing,
+              let alternative = key.alternativeCamelot else { return key.camelot }
+        return "\(key.camelot) ↔ \(alternative)"
+    }
+
+    private func phaseText(_ phase: KeyTrackingPhase) -> String {
+        switch phase {
+        case .developing: "Developing"
+        case .stable: "Stable"
+        case .ambiguous: "Ambiguous"
+        case .changing: "Changing"
+        }
     }
 
     private func emptyState(icon: String, title: String, detail: String) -> some View {

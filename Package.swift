@@ -11,6 +11,7 @@ let package = Package(
         .executable(name: "TonalTap", targets: ["TonalTap"]),
         .executable(name: "TonalTapChecks", targets: ["TonalTapChecks"]),
         .executable(name: "TonalTapKeyEval", targets: ["TonalTapKeyEval"]),
+        .executable(name: "TonalTapKeyReliabilityEval", targets: ["TonalTapKeyReliabilityEval"]),
     ],
     targets: [
         .target(name: "TonalTapCore"),
@@ -35,6 +36,11 @@ let package = Package(
         .executableTarget(name: "TonalTapChecks", dependencies: ["TonalTapCore", "TonalTapAnalysis"]),
         .executableTarget(
             name: "TonalTapKeyEval",
+            dependencies: ["TonalTapCore", "TonalTapAnalysis"],
+            linkerSettings: [.linkedFramework("AVFoundation")]
+        ),
+        .executableTarget(
+            name: "TonalTapKeyReliabilityEval",
             dependencies: ["TonalTapCore", "TonalTapAnalysis"],
             linkerSettings: [.linkedFramework("AVFoundation")]
         ),

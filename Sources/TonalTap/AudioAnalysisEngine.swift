@@ -5,13 +5,15 @@ import TonalTapCore
 enum AnalysisTick: Sendable {
     case warmingUp(progress: Double)
     case silence
-    case result(tempo: TempoEstimate?, key: KeyEstimate, signalLevel: Float)
+    case result(tempo: TempoEstimate?, keyEvidence: KeyEvidence?, signalLevel: Float)
 }
 
 actor AudioAnalysisEngine {
     private let store: RollingAudioStore
     private let detector: SKeyDetector
     private let tempoAnalyzer = OnsetAutocorrelationTempoAnalyzer()
+    private var keySchedule = KeyObservationSchedule(windowDuration: SKeyDetector.windowDuration)
+    private var observedStoreGeneration: Int?
 
     init(store: RollingAudioStore, detector: SKeyDetector) {
         self.store = store
@@ -30,9 +32,17 @@ actor AudioAnalysisEngine {
         )
         let level = recentWindow.rootMeanSquare
         guard level > 0.001 else { return .silence }
-        async let key = detector.detect(window)
         let tempo = tempoAnalyzer.analyze(window)
-        guard let detectedKey = try await key else { return .silence }
-        return .result(tempo: tempo, key: detectedKey, signalLevel: level)
+        let storeGeneration = store.generation
+        if observedStoreGeneration != storeGeneration {
+            keySchedule.reset()
+            observedStoreGeneration = storeGeneration
+        }
+        let shouldObserveKey = keySchedule.isDue(
+            totalSampleCount: store.totalSampleCount,
+            sampleRate: window.sampleRate
+        )
+        let evidence: KeyEvidence? = if shouldObserveKey { try await detector.evidence(window) } else { nil }
+        return .result(tempo: tempo, keyEvidence: evidence, signalLevel: level)
     }
 }

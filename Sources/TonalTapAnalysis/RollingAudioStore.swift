@@ -6,7 +6,9 @@ public final class RollingAudioStore: @unchecked Sendable {
     private let maximumDuration: TimeInterval
     private var frames: [AudioFrame] = []
     private var sampleCount = 0
+    private var appendedSampleCount = 0
     private var sampleRate = 48_000.0
+    private var resetGeneration = 0
 
     public init(maximumDuration: TimeInterval = 18) {
         self.maximumDuration = maximumDuration
@@ -19,10 +21,13 @@ public final class RollingAudioStore: @unchecked Sendable {
         if abs(frame.sampleRate - sampleRate) > 0.01 {
             frames.removeAll(keepingCapacity: true)
             sampleCount = 0
+            appendedSampleCount = 0
             sampleRate = frame.sampleRate
+            resetGeneration += 1
         }
         frames.append(frame)
         sampleCount += frame.samples.count
+        appendedSampleCount += frame.samples.count
         let limit = Int(sampleRate * maximumDuration)
         while frames.count > 1, sampleCount - frames[0].samples.count >= limit {
             sampleCount -= frames.removeFirst().samples.count
@@ -52,10 +57,24 @@ public final class RollingAudioStore: @unchecked Sendable {
         return AudioWindow(samples: samples, sampleRate: sampleRate)
     }
 
+    public var totalSampleCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return appendedSampleCount
+    }
+
+    public var generation: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return resetGeneration
+    }
+
     public func reset() {
         lock.lock()
         frames.removeAll(keepingCapacity: true)
         sampleCount = 0
+        appendedSampleCount = 0
+        resetGeneration += 1
         lock.unlock()
     }
 }
