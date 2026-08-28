@@ -65,7 +65,8 @@ struct TonalTapCoreTests {
 
     @Test func keyTrackerSurfacesAmbiguityAndConfirmedChange() throws {
         var tracker = KeyEvidenceAccumulator()
-        let closeResult = tracker.ingest(evidence(.a, .minor, 0.40, alternative: (.e, .minor, 0.36)))
+        _ = tracker.ingest(evidence(.a, .minor, 0.40, alternative: (.e, .minor, 0.36)))
+        let closeResult = tracker.ingest(evidence(.a, .minor, 0.39, alternative: (.e, .minor, 0.37)))
         let close = try #require(closeResult)
         #expect(close.phase == .ambiguous)
 
